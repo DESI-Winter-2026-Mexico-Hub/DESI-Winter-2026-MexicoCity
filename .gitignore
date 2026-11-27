@@ -1,0 +1,10 @@
+# Archivos de trabajo con Claude (no forman parte de la página)
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+
+# Configuración local del editor
+.vscode/
+
+# Archivos del sistema macOS
+.DS_Store

@@ -1,0 +1,183 @@
+<!DOCTYPE HTML>
+<!--
+	2026 Winter DESI Meeting — event page
+	Based on "Escape Velocity" by HTML5 UP (html5up.net | @ajlkn)
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html lang="en">
+	<head>
+		<title>Schedule · 2026 Winter DESI Meeting</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content="2026 Winter DESI Meeting, December 7–11, 2026, Mexico City." />
+		<!-- Seguridad (CSP): el navegador solo acepta scripts y estilos de esta misma página
+		     (y las letras de Google Fonts). Si algún día agregas algo de otro sitio, hay que permitirlo aquí. -->
+		<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; style-src-attr 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'" />
+		<!-- Vista previa al compartir el enlace (WhatsApp, Slack, correo...).
+		     PENDIENTE: cuando tengamos la dirección final de GitHub Pages, cambia og:image por la dirección
+		     completa (https://<organizacion>.github.io/.../images/og-image.jpg); algunas apps la exigen. -->
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content="Schedule · 2026 Winter DESI Meeting" />
+		<meta property="og:description" content="December 7–11, 2026 · Mexico City" />
+		<meta property="og:image" content="images/og-image.jpg" />
+		<meta property="og:image:alt" content="Palacio de Bellas Artes, Mexico City, at sunset" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<!-- Pide a los buscadores que NO indexen la página (protege los nombres de los participantes). -->
+		<meta name="robots" content="noindex, nofollow" />
+		<!-- Ícono de la pestaña del navegador -->
+		<link rel="icon" type="image/png" href="images/favicon.png" />
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<!-- Estilos propios del congreso (se cargan después para poder ajustar la plantilla) -->
+		<link rel="stylesheet" href="assets/css/desi.css" />
+	</head>
+	<body class="subpage is-preload">
+		<div id="page-wrapper">
+
+			<!-- ===== HEADER ===== -->
+				<section id="header" class="wrapper">
+
+					<!-- Logo de DESI: va en la esquina superior izquierda (posición definida en desi.css) -->
+						<img src="images/desi-logo.png" alt="DESI logo" class="desi-logo" />
+
+					<!-- Título -->
+						<div id="logo">
+							<h1><a href="index.html">2026 Winter DESI Meeting</a></h1>
+							<p>December 7–11, 2026 · Mexico City</p>
+						</div>
+
+					<!-- Menú: About, Committee y Outreach son secciones de index.html; Contact es el pie de esta página;
+					     Participants, Institutions y Schedule son páginas aparte.
+					     OJO: este menú está repetido en index.html, participants.html,
+					     institutions.html y schedule.html. Si lo cambias, cámbialo en las cuatro. -->
+						<nav id="nav">
+							<ul>
+								<li><a href="index.html#intro">About</a></li>
+								<li><a href="index.html#committee">Committee</a></li>
+								<li><a href="participants.html">Participants</a></li>
+								<li><a href="institutions.html">Institutions</a></li>
+								<li class="current"><a href="schedule.html">Schedule</a></li>
+								<li><a href="index.html#outreach">Outreach</a></li>
+								<li><a href="#footer">Contact</a></li>
+							</ul>
+						</nav>
+
+				</section>
+
+				<!-- ===== SCHEDULE (genérico, sin detalles internos) ===== -->
+				<section id="schedule" class="wrapper style3">
+					<div class="title">Schedule</div>
+					<div class="container">
+						<header class="style1">
+							<h2>Week at a glance</h2>
+							<p>Tentative schedule · times in Mexico City (UTC−6)</p>
+						</header>
+						<!-- Horario genérico: solo tipos de sesión, sin números ni títulos (reunión interna).
+						     Columnas = días; filas = bloques. Los breaks y el lunch ocupan una sola celda
+						     a lo ancho (colspan). Las celdas "empty" son horas sin actividad ese día.
+						     Las clases slot-90 / slot-60 / slot-30 dan a cada fila una altura proporcional
+						     a su duración (el lunch usa slot-30 a propósito, para no ocupar tanto espacio). -->
+						<div class="table-wrapper">
+							<table class="default schedule-table">
+								<thead>
+									<tr>
+										<th scope="col" class="time">Time</th>
+										<th scope="col">Mon, Dec 7</th>
+										<th scope="col">Tue, Dec 8</th>
+										<th scope="col">Wed, Dec 9</th>
+										<th scope="col">Thu, Dec 10</th>
+										<th scope="col">Fri, Dec 11</th>
+									</tr>
+								</thead>
+								<tbody>
+									<tr class="slot-90">
+										<th scope="row" class="time">8:00–9:30</th>
+										<td class="session empty"></td>
+										<td class="session plenary">Plenary Session</td>
+										<td class="session parallel">Parallel Sessions</td>
+										<td class="session parallel">Parallel Sessions</td>
+										<td class="session parallel">Parallel Sessions</td>
+									</tr>
+									<tr class="break-row slot-30">
+										<th scope="row" class="time">9:30–10:00</th>
+										<td class="session break" colspan="5">Coffee Break</td>
+									</tr>
+									<tr class="slot-90">
+										<th scope="row" class="time">10:00–11:30</th>
+										<td class="session plenary">Plenary Session</td>
+										<td class="session parallel">Parallel Sessions</td>
+										<td class="session parallel">Parallel Sessions</td>
+										<td class="session parallel">Parallel Sessions</td>
+										<td class="session plenary">Plenary Session</td>
+									</tr>
+									<tr class="break-row slot-30">
+										<th scope="row" class="time">11:30–13:00</th>
+										<td class="session break" colspan="5">Lunch</td>
+									</tr>
+									<tr class="slot-90">
+										<th scope="row" class="time">13:00–14:30</th>
+										<td class="session plenary">Plenary Session</td>
+										<td class="session plenary">Plenary Session</td>
+										<td class="session plenary">Plenary Session</td>
+										<td class="session plenary">Plenary Session</td>
+										<td class="session plenary">Plenary Session</td>
+									</tr>
+									<tr class="break-row slot-30">
+										<th scope="row" class="time">14:30–15:00</th>
+										<td class="session break" colspan="5">Coffee Break</td>
+									</tr>
+									<tr class="slot-60">
+										<th scope="row" class="time">15:00–16:00</th>
+										<td class="session empty"></td>
+										<td class="session plenary">Plenary Session</td>
+										<td class="session hack">Hack Session</td>
+										<td class="session hack">Hack Session</td>
+										<td class="session hack">Hack Session</td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+					</div>
+				</section>
+
+			<!-- ===== FOOTER / CONTACT ===== -->
+				<section id="footer" class="wrapper">
+					<div class="title">Contact</div>
+					<div class="container">
+						<div class="feature-list small">
+							<div class="row aln-center">
+								<div class="col-4 col-12-medium">
+									<section>
+										<h3 class="icon solid fa-envelope">Email</h3>
+										<p><a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#100;&#101;&#115;&#105;&#109;&#101;&#120;&#105;&#99;&#111;&#50;&#54;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;">&#100;&#101;&#115;&#105;&#109;&#101;&#120;&#105;&#99;&#111;&#50;&#54;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;</a></p>
+									</section>
+								</div>
+								<div class="col-4 col-12-medium">
+									<section>
+										<h3 class="icon solid fa-map-marker-alt">Venue</h3>
+										<p>Instituto de Física &amp; Instituto de Astronomía, UNAM · Mexico City</p>
+									</section>
+								</div>
+							</div>
+						</div>
+						<!-- El crédito "Design: HTML5 UP" es obligatorio por la licencia CC BY 3.0: no lo borres. -->
+						<div id="copyright">
+							<ul>
+								<li>&copy; 2026 Winter DESI Meeting</li><li>Design: <a href="https://html5up.net">HTML5 UP</a></li>
+								<li>Photo: <a href="https://unsplash.com/@david_carballar">David Carballar</a> / Unsplash</li>
+							</ul>
+						</div>
+					</div>
+				</section>
+
+		</div>
+
+		<!-- Scripts de la plantilla (menú y adaptación a celular) -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/jquery.dropotron.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
+
+	</body>
+</html>
