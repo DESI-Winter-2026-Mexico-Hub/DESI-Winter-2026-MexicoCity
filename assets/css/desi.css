@@ -1,25 +1,37 @@
 /*
-	desi.css — Ajustes propios del 2026 Winter DESI Meeting.
+	desi.css — Ajustes propios del DESI Winter 2026 Collaboration Meeting.
 	Se carga DESPUÉS de main.css, así que lo que esté aquí tiene prioridad.
 	Edita este archivo en lugar de main.css: así la plantilla original queda intacta.
 */
 
+/* Tipografía Montserrat (Google Fonts). Debe ir antes que cualquier otra regla. */
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap");
+
 /* ===================================================================
-   PALETA DE COLORES PROPUESTA
+   PALETA "NOCHE EN EL ÁNGEL": negro, azul marino, cian y un toque dorado
    =================================================================== */
 :root {
-	--c-band: #CF6A2C;          /* bandas de color (About, Outreach);  */
-	--c-accent: #E8823A;        /* naranja: detalles sobre fondos oscuros */
-	--c-accent-hover: #EE9757;  /* botones al pasar el ratón */
-	--c-accent-text: #A65116;   /* naranja oscuro para textos sobre fondos claros */
-	--c-dark: #3D2C4E;          /* violeta: pie, botones oscuros, íconos */
-	--c-dark-hover: #4E3B61;
-	--c-dark-active: #2A1E37;
-	--c-text: #2A2D36;          /* títulos */
-	--c-body: #6B6670;          /* texto normal (más oscuro que el gris de la plantilla) */
-	--c-light: #E9E4DA;         /* fondo claro tono piedra */
-	--c-white: #F7F4EE;         /* fondo "blanco" cálido */
+	--c-band: #0D2244;          /* bandas de color (About, Outreach): azul marino */
+	--c-accent: #1EB4F0;        /* cian del título: detalles sobre fondos oscuros */
+	--c-accent-hover: #4CC6F5;  /* botones al pasar el ratón */
+	--c-accent-text: #0A6FA8;   /* azul más profundo para textos sobre fondos claros (el cian no se lee sobre blanco) */
+	--c-gold: #E3A72F;          /* dorado del Ángel: solo detalles pequeños sobre fondos oscuros */
+	--c-gold-text: #8A6100;     /* dorado oscuro para textos sobre fondos claros */
+	--c-dark: #0A1A33;          /* azul marino oscuro: franja superior, botones oscuros, íconos */
+	--c-dark-hover: #142B4F;
+	--c-dark-active: #050E1F;
+	--c-night: #050B18;         /* casi negro: pie de página */
+	--c-text: #0E1726;          /* títulos */
+	--c-body: #4F5B6B;          /* texto normal */
+	--c-light: #E8EDF3;         /* fondo claro frío */
+	--c-white: #F6F8FB;         /* fondo "blanco" frío */
+	--font: "Montserrat", "Source Sans Pro", Helvetica, sans-serif;
 }
+
+/* Tipografía en toda la página */
+body, input, textarea, select, h1, h2, h3, h4, h5, h6 { font-family: var(--font); }
+/* Frase grande de About: Montserrat ya es ancha, se le quita espacio entre letras */
+#intro p.style2 { letter-spacing: 0.01em; }
 
 /* Texto y títulos */
 body, input, textarea, select { color: var(--c-body); }
@@ -38,10 +50,10 @@ h1, h2, h3, h4, h5, h6, strong, b { color: var(--c-text); }
 
 /* Pie de página */
 #footer,
-#footer .title { background: var(--c-dark) url("images/overlay.png"); }
+#footer .title { background: var(--c-night) url("images/overlay.png"); }
 
 /* Menú desplegable de la plantilla */
-.dropotron { background-color: rgba(61, 44, 78, 0.925); }
+.dropotron { background-color: rgba(10, 26, 51, 0.95); }
 
 /* Botones */
 .button:hover { background-color: var(--c-accent-hover); }
@@ -49,6 +61,9 @@ h1, h2, h3, h4, h5, h6, strong, b { color: var(--c-text); }
 .button.style3 { background: var(--c-dark) url("images/overlay.png"); }
 .button.style3:hover { background-color: var(--c-dark-hover); }
 .button.style3:active { background-color: var(--c-dark-active); }
+/* Sobre las bandas azules, el botón oscuro no se distinguiría: ahí va en cian */
+.wrapper.style1 .button.style3 { background: var(--c-accent); color: var(--c-dark) !important; }
+.wrapper.style1 .button.style3:hover { background: var(--c-accent-hover); }
 
 /* Recuadros con ícono (Purpose, Format, Dates, Venue) e instituciones */
 .feature-list h3 { color: var(--c-accent-text) !important; }
@@ -59,7 +74,7 @@ h1, h2, h3, h4, h5, h6, strong, b { color: var(--c-text); }
 
 /* Tablas */
 table.default thead { background: var(--c-dark); }
-table.default tbody tr:nth-child(2n+2) { background: rgba(61, 44, 78, 0.04); }
+table.default tbody tr:nth-child(2n+2) { background: rgba(10, 26, 51, 0.04); }
 
 /* Navegación suave al hacer clic en el menú */
 html {
@@ -107,11 +122,21 @@ html {
 
 @media screen and (max-width: 1280px) {
 	#nav > ul > li {
-		padding: 0 0.85em;
+		padding: 0 0.7em;
+	}
+	#nav > ul > li > a {
+		letter-spacing: 0.15em;
 	}
 }
 
-/* Página actual en el menú: texto blanco y una rayita coral debajo.
+/* Montserrat es más ancha: entre 981 y 1120px se compacta un poco más el menú */
+@media screen and (max-width: 1120px) {
+	#nav > ul { padding: 0 0.8em; }
+	#nav > ul > li { padding: 0 0.5em; }
+	#nav > ul > li > a { letter-spacing: 0.1em; }
+}
+
+/* Página actual en el menú: texto blanco y una rayita dorada debajo.
    La página actual es el <li class="current"> de cada archivo HTML. */
 #nav > ul > li.current > a {
 	color: #fff;
@@ -127,7 +152,7 @@ html {
 	height: 2px;
 	margin-left: -1em;
 	border-radius: 1px;
-	background: var(--c-accent);
+	background: var(--c-gold);
 }
 
 /* Tabletas y celulares (980px o menos): la plantilla cambia el menú por el
@@ -162,7 +187,7 @@ html {
 	height: 8em;
 }
 
-/* Listas de nombres (comité y participantes) */
+/* Lista de nombres del comité */
 .people-block {
 	margin-top: 3em;
 	text-align: center;
@@ -185,65 +210,6 @@ html {
 
 .name-list li:first-child {
 	border-top: 0;
-}
-
-/* Página de participantes: un grupo arriba (seniors) y otro abajo (juniors).
-   Los nombres se reparten en columnas: 3 en pantallas anchas, 2 en tableta, 1 en celular. */
-.people-group {
-	text-align: center;
-	margin-top: 2.5em;
-}
-
-.people-group h3 {
-	margin-bottom: 1.25em;
-}
-
-.name-list.columns {
-	columns: 3;
-	column-gap: 3em;
-	max-width: 54em;
-	margin: 0 auto;
-}
-
-.name-list.columns li {
-	break-inside: avoid;          /* que un nombre no se parta entre dos columnas */
-	border-top: 0;
-	border-bottom: solid 1px rgba(0, 0, 0, 0.08);
-}
-
-@media screen and (max-width: 980px) {
-	.name-list.columns { columns: 2; }
-}
-
-@media screen and (max-width: 480px) {
-	.name-list.columns { columns: 1; }
-}
-
-/* Separador entre seniors y ECS: una línea fina con un rombo coral al centro */
-.group-divider {
-	position: relative;
-	max-width: 54em;
-	margin: 3.5em auto 1em auto;
-	border-top: solid 1px rgba(0, 0, 0, 0.15);
-}
-
-.group-divider span {
-	position: absolute;
-	left: 50%;
-	top: -6px;
-	width: 11px;
-	height: 11px;
-	margin-left: -6px;
-	background: var(--c-accent);
-	transform: rotate(45deg);
-	box-shadow: 0 0 0 6px var(--c-light);
-}
-
-.note {
-	text-align: center;
-	font-size: 0.85em;
-	opacity: 0.7;
-	margin-top: 2em;
 }
 
 /* Tabla del horario */
@@ -285,20 +251,20 @@ html {
 }
 
 .schedule-table td.plenary {
-	background: rgba(232, 130, 58, 0.20);
+	background: rgba(30, 180, 240, 0.16);   /* cian suave */
 	color: var(--c-accent-text);
 	font-weight: 600;
 }
 
 .schedule-table td.parallel {
-	background: rgba(61, 44, 78, 0.10);
+	background: rgba(10, 26, 51, 0.09);     /* azul marino suave */
 	color: var(--c-dark);
 	font-weight: 600;
 }
 
 .schedule-table td.hack {
-	background: rgba(232, 130, 58, 0.08);
-	color: var(--c-accent-text);
+	background: rgba(227, 167, 47, 0.14);   /* dorado suave */
+	color: var(--c-gold-text);
 	font-style: italic;
 }
 
@@ -369,13 +335,155 @@ html {
 	margin-bottom: 0;
 }
 
-/* Foto de fondo del encabezado, oscurecida para que el texto blanco se lea bien.
-   El primer número es lo oscuro arriba (donde está el menú) y el segundo, abajo.
+/* ===================================================================
+   ENCABEZADO: franja azul arriba, foto del Ángel y título en tres bloques
+   =================================================================== */
+
+/* Foto de fondo, oscurecida arriba y abajo para que el texto blanco se lea bien.
    Usa números entre 0 (sin oscurecer) y 1 (negro) para ajustarlo. */
 #header {
-	background: linear-gradient(rgba(42, 30, 55, 0.75), rgba(42, 30, 55, 0.30)),
+	background: linear-gradient(rgba(5, 11, 24, 0.55), rgba(5, 11, 24, 0.10) 55%, rgba(5, 11, 24, 0.55)),
 	            url("../../images/banner.jpg") center center / cover;
+	height: auto;
+	padding: 11em 0 6em 0;
 }
+
+/* Portada: más alta, casi pantalla completa, para lucir la foto */
+.homepage #header {
+	height: auto;
+	min-height: min(100vh, 58em);
+	padding: 11em 0 7em 0;
+}
+
+/* Franja sólida azul marino detrás del menú y del logo.
+   Mide lo mismo que el menú más su margen (2.5em arriba y abajo). */
+#header::after {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 8.5em;
+	background: var(--c-dark);
+	box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+#nav { z-index: 2; }
+.desi-logo { z-index: 3; }
+
+#logo {
+	position: relative;
+	z-index: 1;
+	top: 0;
+	margin-top: 0 !important;
+	text-shadow: 0 2px 18px rgba(0, 0, 0, 0.6);
+}
+
+/* Título: tres bloques apilados */
+#logo h1 {
+	letter-spacing: 0;
+	line-height: 1;
+	font-size: 1em;
+}
+
+#logo h1 a {
+	text-decoration: none;
+	border: 0;
+}
+
+#logo h1 span {
+	display: block;
+	font-family: var(--font);
+}
+
+#logo .t-desi {
+	color: var(--c-accent);
+	font-weight: 800;
+	font-size: clamp(4.5em, 11vw, 9em);
+	letter-spacing: 0.02em;
+	line-height: 0.95;
+}
+
+#logo .t-winter {
+	color: #fff;
+	font-weight: 800;
+	font-size: clamp(2em, 4.4vw, 3.6em);
+	letter-spacing: 0.02em;
+	margin-top: 0.1em;
+}
+
+#logo .t-meeting {
+	color: #fff;
+	font-weight: 400;
+	font-size: clamp(1.15em, 2.4vw, 2em);
+	letter-spacing: 0.04em;
+	margin-top: 0.35em;
+}
+
+/* Recuadro "Mexico City": etiqueta con contorno cian (no es un botón) */
+#logo p.t-city {
+	display: inline-block;
+	margin: 1.4em 0 0 0;
+	padding: 0.35em 1.4em;
+	border: solid 3px var(--c-accent);
+	border-radius: 10px;
+	color: #fff;
+	font-weight: 700;
+	font-size: clamp(1.1em, 2.2vw, 1.8em);
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	background: rgba(5, 11, 24, 0.35);
+}
+
+/* Fecha y sedes */
+#logo p.t-when {
+	margin: 1.2em 0 0 0;
+	color: #fff;
+	text-transform: none;
+	letter-spacing: 0.01em;
+	font-size: clamp(1em, 1.6vw, 1.3em);
+	line-height: 1.45;
+}
+
+#logo p.t-when strong {
+	display: block;
+	color: #fff;
+	font-weight: 700;
+	font-size: 1.15em;
+}
+
+#logo p.t-when .t-venue {
+	display: block;
+}
+
+/* Páginas interiores (Institutions, Schedule): versión compacta
+   del título, para que el contenido quede a la vista sin bajar tanto. */
+.subpage #logo .t-desi { font-size: clamp(3.2em, 6vw, 5em); }
+.subpage #logo .t-winter { font-size: clamp(1.5em, 2.6vw, 2.2em); }
+.subpage #logo .t-meeting { font-size: clamp(1em, 1.5vw, 1.25em); }
+.subpage #logo p.t-city { font-size: clamp(0.95em, 1.3vw, 1.15em); margin-top: 1.1em; }
+.subpage #logo p.t-when { font-size: 1em; margin-top: 0.8em; }
+.subpage #logo p.t-when .t-venue { display: none; }   /* las sedes solo en la portada */
+
+/* Menú desplegable del celular (botón ☰): letra un poco más grande y firme.
+   A 12px, la "I" de Montserrat se veía cortada y parecía un "!" (COMM!TTEE). */
+#navPanel .link {
+	font-size: 14px;
+	font-weight: 500;
+	letter-spacing: 0.12em;
+	color: rgba(255, 255, 255, 0.8);
+}
+
+#navPanel { background-color: var(--c-dark); }
+
+/* Tabletas y celulares: el menú se vuelve el botón ☰; la franja se reduce a su altura */
+@media screen and (max-width: 980px) {
+	#header::after { height: 58px; }
+	#header,
+	.homepage #header { padding: 6.5em 1em 5em 1em; min-height: 0; }
+	.homepage #header { min-height: 40em; }
+}
+
 /* Versión para imprimir (Archivo › Imprimir, o guardar como PDF).
    Quita la foto, el menú y los colores de fondo para que salga limpio en papel;
    la tabla del horario conserva sus colores suaves. */
@@ -388,6 +496,17 @@ html {
 
 	#logo {
 		top: 0 !important;
+		text-shadow: none;
+	}
+
+	#header::after {
+		display: none;
+	}
+
+	#logo .t-desi { color: var(--c-accent-text); }
+	#logo .t-winter, #logo .t-meeting, #logo p.t-city, #logo p.t-when, #logo p.t-when strong {
+		color: var(--c-text) !important;
+		background: none;
 	}
 
 	#nav,
